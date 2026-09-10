@@ -1,42 +1,70 @@
-# Shiori
+# 拾光 Shiguang
 
-[![IC](https://github.com/go-shiori/shiori/actions/workflows/push.yml/badge.svg?branch=master)](https://github.com/go-shiori/shiori/actions/workflows/push.yml)
-[![Go Report Card](https://goreportcard.com/badge/github.com/go-shiori/shiori)](https://goreportcard.com/report/github.com/go-shiori/shiori)
-[![#shiori-general:matrix.org](https://img.shields.io/badge/matrix-%23shiori-orange)](https://matrix.to/#/#shiori:matrix.org)
-[![Containers](https://img.shields.io/static/v1?label=Container&message=Images&color=1488C6&logo=docker)](https://github.com/go-shiori/shiori/pkgs/container/shiori)
+> 收藏不是终点，读完、摘录，再写下一点自己的想法。
 
-**Check out our latest [Announcements](https://github.com/go-shiori/shiori/discussions/categories/announcements)**
+拾光是一个面向中文阅读者的自托管收藏与知识沉淀工具。它基于 [Shiori](https://github.com/go-shiori/shiori) 二次开发，保留网页收藏、离线归档、全文检索、标签与多数据库支持，并把首页改造成一间安静的个人阅读室。
 
-Shiori is a simple bookmarks manager written in the Go language. Intended as a simple clone of [Pocket][pocket]. You can use it as a command line application or as a web application. This application is distributed as a single binary, which means it can be installed and used easily.
+![拾光桌面界面](./shiguang-preview-desktop.png)
 
-![Screenshot][screenshot]
+## 已实现
 
-## Features
+- 阅读工作台：继续阅读、最近收藏与今日摘录集中在一个页面。
+- 阅读状态：可以在待读与已读之间快速切换（当前预览保存在页面会话中）。
+- 即时筛选：按标题、网址、摘要或标签搜索。
+- 新增收藏：填写标题、网址和一句笔记后立即加入收藏列表（当前预览保存在页面会话中）。
+- 个人合集：为产品设计、写作灵感和技术文章预留整理入口。
+- 响应式界面：桌面三栏工作区与移动端底部导航。
+- 独立中文品牌：拾光的名称、文案、视觉主题和登录页。
 
-- Basic bookmarks management i.e. add, edit, delete and search.
-- Import and export bookmarks from and to Netscape Bookmark file.
-- Import bookmarks from Pocket.
-- Simple and clean command line interface.
-- Simple and pretty web interface for those who don't want to use a command line app.
-- Portable, thanks to its single binary format.
-- Support for sqlite3, PostgreSQL, MariaDB and MySQL as its database.
-- Where possible, by default `shiori` will parse the readable content and create an offline archive of the webpage.
-- [BETA] [web extension][web-extension] support for Firefox and Chrome.
+## 本地开发
 
-![Comparison of reader mode and archive mode][mode-comparison]
+前端需要 Node.js 22 或更高版本：
 
-## Documentation
+```bash
+cd webapp
+npm install
+npm run dev
+```
 
-All documentation is available in the [docs folder][documentation]. If you think there is incomplete or incorrect information, feel free to edit it by submitting a pull request.
+访问开发预览：`http://localhost:5173/preview`。
 
-## License
+生产构建：
 
-Shiori is distributed under the terms of the [MIT license][mit], which means you can use it and modify it however you want. However, if you make an enhancement for it, if possible, please send a pull request.
+```bash
+cd webapp
+npm run type-check
+npm run build-only
+```
 
-[documentation]: https://github.com/go-shiori/shiori/blob/master/docs/index.md
-[mit]: https://choosealicense.com/licenses/mit/
-[web-extension]: https://github.com/go-shiori/shiori-web-ext
-[screenshot]: https://raw.githubusercontent.com/go-shiori/shiori/master/docs/assets/screenshots/cover.png
-[mode-comparison]: https://raw.githubusercontent.com/go-shiori/shiori/master/docs/assets/screenshots/comparison.png
-[pocket]: https://getpocket.com/
-[256]: https://github.com/go-shiori/shiori/issues/256
+完整服务端仍沿用 Shiori 的 Go 后端与部署方式。常规使用请通过登录页进入首页；`/preview` 仅在开发环境开放，用于不连接后端时查看视觉与交互。
+
+## 设计语言
+
+- 暖纸白背景与低对比边框，减少长时间阅读的视觉负担。
+- 墨黑中文衬线标题搭配简洁的无衬线界面文字。
+- 苔绿色表达阅读进度与完成状态，朱红色只用于新增收藏。
+- 细阅读线和方形书签节点串起内容，形成“时间留下痕迹”的视觉记忆。
+
+## 项目结构
+
+```text
+webapp/src/views/HomeView.vue       # 拾光阅读工作台与交互
+webapp/src/views/LoginView.vue      # 中文品牌登录页
+webapp/src/assets/main.css          # 全局设计令牌与基础样式
+webapp/src/router/index.ts          # 正式路由与开发预览路由
+internal/                           # Shiori Go 服务端
+```
+
+## 路线图
+
+- [ ] 将阅读状态、阅读进度与摘录持久化到服务端。
+- [ ] 自动提取文章重点并生成阅读卡片。
+- [ ] 提供周度阅读回顾和年度阅读报告。
+- [ ] 支持将摘录导出为 Markdown。
+- [ ] 增加浏览器扩展的一键收藏入口。
+
+## 致谢与授权
+
+拾光基于 [Shiori](https://github.com/go-shiori/shiori) 开发，感谢原项目及全部贡献者提供的开源基础。本项目不是 Shiori 官方产品，也未获得其背书或关联。
+
+本仓库延续上游的 [MIT License](./LICENSE)。使用、修改或分发时，请保留原有版权声明与许可证文本。
